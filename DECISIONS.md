@@ -18,4 +18,4 @@ I would add a slice of book IDs to `Library` in `library/library.go`. `AddBook` 
 
 ## 5. Self-check
 
-The bank rejected a deposit of 0 and a withdrawal of 120 from a balance of 100. In `shapes/shapes.go`, the name `p` was changed to `halfPerimeter` to make the formula easier to read. In `bank/bank.go`, I would move the checks for positive, finite amounts into one function called `validateAmount` so `Deposit` and `Withdraw` can share it.
+During the self-check, the library menu showed nothing when no books were available. Now `libraryMenu` in `main.go` prints "No books available." The message also appears when all books are borrowed.

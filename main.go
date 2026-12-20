@@ -58,7 +58,11 @@ func libraryMenu(books *library.Library) {
 		case "3":
 			err = books.ReturnBook(read("ID: "))
 		case "4":
-			for _, b := range books.ListAvailableBooks() {
+			available := books.ListAvailableBooks()
+			if len(available) == 0 {
+				fmt.Println("No books available.")
+			}
+			for _, b := range available {
 				fmt.Printf("%s: %s by %s\n", b.ID, b.Title, b.Author)
 			}
 			continue

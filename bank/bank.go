@@ -13,25 +13,37 @@ type BankAccount struct {
 	Transactions  []string
 }
 
-func (a *BankAccount) Deposit(amount float64) error {
-	if !(amount > 0) || math.IsInf(amount, 1) {
-		return errors.New("deposit must be a positive finite amount")
+func validateAmount(amount float64) error {
+	if amount <= 0 || math.IsNaN(amount) || math.IsInf(amount, 0) {
+		return errors.New("amount must be positive and finite")
 	}
+	return nil
+}
+
+func (a *BankAccount) Deposit(amount float64) error {
+	if err := validateAmount(amount); err != nil {
+		return err
+	}
+
 	a.Balance += amount
 	a.Transactions = append(a.Transactions, fmt.Sprintf("Deposit: %.2f", amount))
 	return nil
 }
 
 func (a *BankAccount) Withdraw(amount float64) error {
-	if !(amount > 0) {
-		return errors.New("withdrawal must be positive")
+	if err := validateAmount(amount); err != nil {
+		return err
 	}
+
 	if amount > a.Balance {
 		return errors.New("insufficient funds")
 	}
+
 	a.Balance -= amount
 	a.Transactions = append(a.Transactions, fmt.Sprintf("Withdrawal: %.2f", amount))
 	return nil
 }
 
-func (a BankAccount) GetBalance() float64 { return a.Balance }
+func (a BankAccount) GetBalance() float64 {
+	return a.Balance
+}

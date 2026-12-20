@@ -1,4 +1,4 @@
-# Assignment 1 – Go Basics
+# Assignment 1 - Go Basics
 
 Run `go run .` from the `assignment1` directory. Enter a menu number and press Enter. Use 0 to return from Library or Bank, or to exit from the main menu.
 
